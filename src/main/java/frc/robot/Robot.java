@@ -4,6 +4,9 @@
 
 package frc.robot;
 
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+
 import edu.wpi.first.util.sendable.SendableRegistry;
 import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj.TimedRobot;
@@ -19,8 +22,10 @@ public class Robot extends TimedRobot {
   private final Joystick m_leftStick;
   private final Joystick m_rightStick;
 
-  private final PWMSparkMax m_leftMotor = new PWMSparkMax(0);
-  private final PWMSparkMax m_rightMotor = new PWMSparkMax(1);
+  private final SparkMax m_leftMotor = new SparkMax(4,MotorType.kBrushed);
+  private final SparkMax m_leftMotor2 = new SparkMax(5,MotorType.kBrushed);
+  private final SparkMax m_rightMotor = new SparkMax(6,MotorType.kBrushed);
+  private final SparkMax m_rightMotor2 = new SparkMax(7,MotorType.kBrushed);
 
   /** Called once at the beginning of the robot program. */
   public Robot() {
